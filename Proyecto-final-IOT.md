@@ -164,3 +164,131 @@ car/sensor = {...}
 * Obstáculos
 
 * Mensajes de bloqueo
+
+
+```
+
+# 4. Limitaciones del Sistema
+
+Durante el desarrollo del robot 2WD con mapeo y comunicación MQTT se identificaron limitaciones técnicas que afectaron la estabilidad y el rendimiento general del sistema.
+
+## 4.1 Conexión MQTT con certificados
+
+Se intentó establecer una conexión MQTT segura mediante TLS con AWS IoT Core. Sin embargo, aparecieron varias dificultades:
+
+- Errores de permisos al cargar certificados.
+- Fallos de compatibilidad del ESP32 con algunos certificados X.509.
+- Timeouts durante el handshake TLS por limitaciones de memoria.
+  
+Debido a esto, se decidió migrar a **HiveMQ**, utilizando una conexión sin certificados para asegurar estabilidad durante el desarrollo.
+
+---
+
+## 4.2 Conexiones generales del circuito
+
+Durante las pruebas del robot se presentaron fallos intermitentes en el cableado y el puente H:
+
+- Motores que dejaban de funcionar aleatoriamente.
+- Señales del sensor que no llegaban al microcontrolador.
+- Variaciones de voltaje durante el movimiento.
+
+Esto se debió a vibraciones, pines mal asegurados y uso de protoboard.  
+Para evitarlos en futuras versiones se recomienda:
+
+- Soldar conexiones críticas.  
+- Usar cables con terminales más robustos.  
+- Separar líneas de alimentación y señales.
+
+---
+
+## 4.3 Librerías desactualizadas
+
+Se detectaron librerías de WiFi y MQTT incompatibles con versiones recientes del core ESP32.  
+Fue necesario reemplazarlas para:
+
+- Mejorar estabilidad en la conexión.  
+- Evitar conflictos de dependencias.  
+- Garantizar el funcionamiento adecuado del código.
+
+---
+
+# 5. Implementaciones Futuras
+
+Tras completar la versión funcional del sistema, se definieron dos extensiones principales para versiones mejoradas del robot.
+
+## 5.1 Agente Autónomo con IA
+
+Se propone integrar un sistema de **aprendizaje automático** para autonomía total del robot.  
+El objetivo es permitir que el robot:
+
+- Resuelva laberintos de manera autónoma.  
+- Evite obstáculos sin intervención humana.  
+- Aprenda rutas óptimas mediante técnicas como Q-Learning.  
+- Tome decisiones en tiempo real analizando el entorno.
+
+Esto requeriría:
+
+- Sesiones de entrenamiento previas en simulación.  
+- Registro de estados y recompensas.  
+- Sensores adicionales (IMU, encoders).
+
+---
+
+## 5.2 Sistema de Recolección de Basuras
+
+Se propone implementar un sistema de **aspirado** que permita al robot recolectar partículas o residuos del suelo.
+
+Beneficios:
+
+- Actuar como una micro-aspiradora autónoma.  
+- Detectar zonas con mayor suciedad.  
+- Integrarse con el sistema de navegación para limpieza dirigida.
+
+Para su implementación serían necesarios:
+
+- Un motor de succión independiente.  
+- Control de consumo energético.  
+- Un compartimento para almacenar residuos.
+
+---
+
+# 6. Implementación Adicional Realizada
+
+Además del movimiento y la comunicación MQTT, se añadió una funcionalidad extra de **mapeo inteligente básico** utilizando el sensor ultrasónico.
+
+## 6.1 Detección y restricción de movimiento
+
+El sistema bloquea el avance si detecta un objeto muy cercano.  
+El ESP32:
+
+1. Impide avanzar hacia adelante.  
+2. Permite únicamente giros seguros (izquierda/derecha).  
+3. Publica un mensaje de bloqueo vía MQTT (`car/sensor`) para alertar al usuario.
+
+Esto evita colisiones y mejora la interacción con el entorno.
+
+---
+
+## 6.2 Mapeo basado en el sensor
+
+Al detectar un obstáculo, el ESP32:
+
+- Envía al frontend la posición del robot.  
+- Publica la posición estimada del obstáculo.  
+- Actualiza un mapa en tiempo real sin necesidad de SLAM completo.
+
+Así, el usuario visualiza tanto obstáculos como el recorrido hecho por el robot.
+
+---
+
+## 6.3 Propósito de esta implementación
+
+Esta funcionalidad sirve como base para futuros sistemas autónomos, permitiendo:
+
+- Identificación de rutas óptimas.  
+- Mejor adaptación a entornos desconocidos.  
+- Integración con algoritmos de IA o navegación avanzada.
+
+---
+
+
