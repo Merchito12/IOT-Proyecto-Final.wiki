@@ -1,7 +1,7 @@
 Uso de memoria
 ![Imagen de WhatsApp 2025-11-19 a las 20 59 18_d269d7a5](https://github.com/user-attachments/assets/e25fbfd4-ee05-4add-9853-92b797bb1951)
 
-1. Librerías utilizadas (ESP32)
+# 1. Librerías utilizadas (ESP32)
 
 Librería | Descripción
 --------|------|
@@ -17,8 +17,8 @@ Librería | Descripción
 WebSocket nativo | Conexión directa a HiveMQ WebSockets.
 Sin librerías externas | El cliente MQTT está implementado “a mano” con frames binarios MQTT.
 
-## 2. MQTT – Tópicos y Payloads
-### ## 2.1 Broker
+# 2. MQTT – Tópicos y Payloads
+## 2.1 Broker
 
 * Host: broker.hivemq.com
 
@@ -74,21 +74,22 @@ blocked | bool (opcional) | True si el robot intentó avanzar pero estaba a ≤ 
 message | string (opcional) | Mensaje de alerta mostrado en la UI.
 
 
-## 3. Endpoints REST del API
+# 3. Endpoints REST del API
 
 Todos se sirven desde el ESP32 usando WebServer.
 
-3.1 GET /
+## 3.1 GET /
 
 Devuelve la página HTML completa con el mapa, controles y cliente MQTT embebido.
 
-3.2 GET /api/v1/healthcheck
-Descripción
+## 3.2 GET /api/v1/healthcheck
+
+**Descripción**
 
 Permite conocer el estado del ESP32 y conexiones asociadas.
 
-Método: GET
-Respuesta (200 OK)
+**Método: GET**
+**Respuesta (200 OK)**
 
 ```
 {
@@ -100,8 +101,8 @@ Respuesta (200 OK)
 }
 ```
 
-3.3 POST /api/v1/move
-Descripción
+## 3.3 POST /api/v1/move
+**Descripción**
 
 Solicita un movimiento al robot.
 Este endpoint:
@@ -110,21 +111,22 @@ Ejecuta localmente la función executeMove()
 
 Publica también la instrucción en car/instructions
 
-Método: POST
-Tipo de payload:
+### Método: POST
+**Tipo de payload:**
 
 application/x-www-form-urlencoded
 
-Payload
+**Payload**
 
 Campo | Tipo | Descripción
 --------|------|--------|
 direction | string | Movimiento (forward, backward, left, right, stop).
 duration | int | Segundos (0–5).
-
+**Ejemplo**
 ```
 direction=forward&duration=2
 ```
+**Ejemplo de respuesta (200 OK)**
 ```
 {
   "direction": "forward",
@@ -132,27 +134,28 @@ direction=forward&duration=2
   "moved": true
 }
 ```
+**Respuesta si falta un argumento (400):**
 ```
 {
   "error": "Missing direction or duration"
 ```
 ```
 
-4.  Resumen de comunicación ESP32 ↔ Web
-Frontend envía orden → API REST
+## 4. Resumen de comunicación ESP32 ↔ Web
+**Frontend envía orden → API REST**
 ```
 POST /api/v1/move (direction, duration)
 ```
-ESP32 publica instrucción en MQTT
+**ESP32 publica instrucción en MQTT**
 ```
 car/instructions = "forward|1"
 ```
-ESP32 ejecuta movimiento (o bloqueo)
-ESP32 publica estado y pared detectada
+**ESP32 ejecuta movimiento (o bloqueo)**
+**ESP32 publica estado y pared detectada**
 ```
 car/sensor = {...}
 ```
-Frontend actualiza:
+**Frontend actualiza:**
 
 * Mapa
 
