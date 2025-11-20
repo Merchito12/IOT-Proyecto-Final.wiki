@@ -291,4 +291,29 @@ Esta funcionalidad sirve como base para futuros sistemas autónomos, permitiendo
 
 ---
 
+# Diagrama de Secuencia – Comunicación Completa del Robot 2WD
 
+```mermaid
+sequenceDiagram
+    autonumber
+
+    participant U as Usuario
+    participant F as Frontend (HTML/JS)
+    participant API as ESP32 - API REST (WebServer)
+    participant MQTT as Broker MQTT (HiveMQ)
+    participant ESP as ESP32 - Motor/Sensor
+
+    U->>F: Click "forward"
+    F->>API: POST /api/v1/move (direction=forward, duration=1)
+    API->>MQTT: Publish "forward|1" en topic car/instructions
+    MQTT-->>ESP: Mensaje MQTT (forward|1)
+    ESP->>ESP: executeMove("forward")
+    ESP->>ESP: Mover motores (adelante)
+    ESP->>ESP: actualizarPosicion()
+
+    loop Cada 3 segundos
+        ESP->>ESP: leerDistancia()
+        ESP->>MQTT: Publish en topic car/sensor (JSON: distancia, robot, obstáculo)
+        MQTT-->>F: Mensaje MQTT (sensor data)
+        F->>F: Actualizar mapa, brújula, alertas
+    end
