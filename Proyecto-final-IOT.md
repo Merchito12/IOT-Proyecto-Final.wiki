@@ -8,18 +8,10 @@ math.h | Funciones matemáticas como sin, cos, PI.
 
 En frontend (JavaScript en el HTML embebido):
 
-
 Librería | Descripción
 WebSocket nativo | Conexión directa a HiveMQ WebSockets.
 Sin librerías externas | El cliente MQTT está implementado “a mano” con frames binarios MQTT.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-
-</body></html><!--EndFragment-->
-</body>
-</html>
 ## 2. MQTT – Tópicos y Payloads
 ### ## 2.1 Broker
 
