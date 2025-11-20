@@ -41,7 +41,7 @@ Quién consume: Página web (suscripción via WebSockets → MQTT manual).
 
 Payload JSON publicado periódicamente o al detectar bloqueo:
 
-"""
+```
 {
   "distance_cm": 32.11,
   "robot": {
@@ -57,10 +57,9 @@ Payload JSON publicado periódicamente o al detectar bloqueo:
   "blocked": true,
   "message": "No puedes avanzar: objeto al frente a 1.5 cm"
 }
-"""
+```
 
 Campo | Tipo | Descripción
--- | -- | --
 distance_cm | float | Distancia frontal medida.
 robot | objeto | Posición absoluta del robot en el mapa.
 obstacle | objeto | Punto donde se detectó una pared, con orientación.
@@ -84,7 +83,7 @@ Permite conocer el estado del ESP32 y conexiones asociadas.
 Método: GET
 Respuesta (200 OK)
 
-"""
+```
 {
   "status": "ok",
   "wifi_connected": true,
@@ -92,7 +91,8 @@ Respuesta (200 OK)
   "ip": "192.168.1.50",
   "uptime_ms": 123456
 }
-"""
+```
+
 3.3 POST /api/v1/move
 Descripción
 
@@ -114,35 +114,36 @@ Campo | Tipo | Descripción
 direction | string | Movimiento (forward, backward, left, right, stop).
 duration | int | Segundos (0–5).
 
-"""
+```
 direction=forward&duration=2
-"""
-"""
+```
+```
 {
   "direction": "forward",
   "duration": 2,
   "moved": true
 }
-"""
-"""
+```
+```
 {
   "error": "Missing direction or duration"
-}
-"""
-4. 🚗 Resumen de comunicación ESP32 ↔ Web
+```
+```
+
+4.  Resumen de comunicación ESP32 ↔ Web
 Frontend envía orden → API REST
-"""
+```
 POST /api/v1/move (direction, duration)
-"""
+```
 ESP32 publica instrucción en MQTT
-"""
+```
 car/instructions = "forward|1"
-"""
+```
 ESP32 ejecuta movimiento (o bloqueo)
 ESP32 publica estado y pared detectada
-"""
+```
 car/sensor = {...}
-"""
+```
 Frontend actualiza:
 
 * Mapa
