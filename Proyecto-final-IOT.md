@@ -63,6 +63,7 @@ Payload JSON publicado periódicamente o al detectar bloqueo:
 ```
 
 Campo | Tipo | Descripción
+--------|------|--------|
 distance_cm | float | Distancia frontal medida.
 robot | objeto | Posición absoluta del robot en el mapa.
 obstacle | objeto | Punto donde se detectó una pared, con orientación.
@@ -114,6 +115,7 @@ application/x-www-form-urlencoded
 Payload
 
 Campo | Tipo | Descripción
+--------|------|--------|
 direction | string | Movimiento (forward, backward, left, right, stop).
 duration | int | Segundos (0–5).
 
