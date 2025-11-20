@@ -31,6 +31,7 @@ direction&duration
 
 
 Campo | Tipo | Descripción
+--------|------|--------|
 direction | string | Movimiento: forward, backward, left, right, stop.
 duration | int | Segundos (0–5).
 
