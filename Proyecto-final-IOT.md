@@ -1,6 +1,7 @@
 1. Librerías utilizadas (ESP32)
 
 Librería | Descripción
+--------|------|
 WiFi.h | Permite la conexión del ESP32 a redes WiFi.
 WebServer.h | Implementa un servidor HTTP embebido para exponer endpoints REST.
 PubSubClient.h | Cliente MQTT para ESP32 (conexión, publish, subscribe).
@@ -9,6 +10,7 @@ math.h | Funciones matemáticas como sin, cos, PI.
 En frontend (JavaScript en el HTML embebido):
 
 Librería | Descripción
+--------|------|
 WebSocket nativo | Conexión directa a HiveMQ WebSockets.
 Sin librerías externas | El cliente MQTT está implementado “a mano” con frames binarios MQTT.
 
