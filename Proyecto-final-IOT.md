@@ -1,3 +1,6 @@
+Uso de memoria
+![Imagen de WhatsApp 2025-11-19 a las 20 59 18_d269d7a5](https://github.com/user-attachments/assets/e25fbfd4-ee05-4add-9853-92b797bb1951)
+
 1. Librerías utilizadas (ESP32)
 
 Librería | Descripción
